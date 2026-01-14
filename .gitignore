@@ -1,4 +1,6 @@
-# Maven
+# ========================
+# Maven / Build
+# ========================
 target/
 pom.xml.tag
 pom.xml.releaseBackup
@@ -10,10 +12,15 @@ buildNumber.properties
 .mvn/timing.properties
 .mvn/wrapper/maven-wrapper.jar
 
-# Eclipse / m2e
-.project
-.classpath
-.settings/
+# Allow target/build in src folders (multi-module projects)
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# ========================
+# IDEs
+# ========================
 
 # IntelliJ IDEA
 .idea/
@@ -21,21 +28,47 @@ buildNumber.properties
 *.iws
 *.ipr
 
+# Eclipse / m2e
+.project
+.classpath
+.settings/
+
 # VS Code
 .vscode/
 
+# STS (Spring Tool Suite) - optional
+#.apt_generated
+#.factorypath
+#.springBeans
+#.sts4-cache
+
+# NetBeans - optional
+#/nbproject/private/
+#/nbbuild/
+#/dist/
+#/nbdist/
+#/.nb-gradle/
+
+# ========================
 # OS files
+# ========================
 .DS_Store
 Thumbs.db
 
+# ========================
 # Logs
+# ========================
 *.log
 logs/
 
-# Environment variables
+# ========================
+# Environment
+# ========================
 .env
 
+# ========================
 # Spring profiles
+# ========================
 application-local.properties
 application-dev.properties
 application-prod.properties
@@ -43,6 +76,13 @@ application-local.yml
 application-dev.yml
 application-prod.yml
 
-# Temp
+# ========================
+# Temp / Output folders
+# ========================
 tmp/
 out/
+
+# ========================
+# Optional project files
+# ========================
+HELP.md
