@@ -23,8 +23,8 @@ public class EmployeeController {
         return "Hi age " + age;
     }
 
-@PostMapping
-public EmployeeDTO createNewEmployee(@RequestBody EmployeeDTO inputEmployee) {
+    @PostMapping
+    public EmployeeDTO createNewEmployee(@RequestBody EmployeeDTO inputEmployee) {
         inputEmployee.setId(121L);
         return inputEmployee;
     }
