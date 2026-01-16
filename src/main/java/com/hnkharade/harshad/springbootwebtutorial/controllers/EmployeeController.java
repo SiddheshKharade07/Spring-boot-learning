@@ -1,32 +1,36 @@
 package com.hnkharade.harshad.springbootwebtutorial.controllers;
 
 import com.hnkharade.harshad.springbootwebtutorial.dto.EmployeeDTO;
+import com.hnkharade.harshad.springbootwebtutorial.entities.EmployeeEntity;
+import com.hnkharade.harshad.springbootwebtutorial.repositories.EmployeeRepository;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "employees")
 public class EmployeeController {
-//    @GetMapping(path = "/")
-//    public String getSuperSecretMessage() {
-//        return "secrete message: 48484df8dsf5";
-//    }
+
+    private final EmployeeRepository employeeRepository;
+
+    public EmployeeController(EmployeeRepository employeeRepository) {
+        this.employeeRepository = employeeRepository;
+    }
 
     @GetMapping(path = "/{employeeId}")
-    public EmployeeDTO getEmployee(@PathVariable Long employeeId) {
-        return new EmployeeDTO(employeeId, "Siddhesh", "hnkharade@gmail.com", 21, LocalDate.of(2026, 7, 3), true);
+    public EmployeeEntity getEmployee(@PathVariable Long employeeId) {
+        return employeeRepository.findById(employeeId).orElse(null);
     }
 
     @GetMapping
-    public String getEmployeeAge(@RequestParam Integer age) {
-        return "Hi age " + age;
+    public List<EmployeeEntity> getAllEmployees() {
+        return employeeRepository.findAll();
     }
 
     @PostMapping
-    public EmployeeDTO createNewEmployee(@RequestBody EmployeeDTO inputEmployee) {
-        inputEmployee.setId(121L);
-        return inputEmployee;
+    public EmployeeEntity createNewEmployee(@RequestBody EmployeeEntity inputEmployee) {
+        return employeeRepository.save(inputEmployee);
     }
 
     @PutMapping
