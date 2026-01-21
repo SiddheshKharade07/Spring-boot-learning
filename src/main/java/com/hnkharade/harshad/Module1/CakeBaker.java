@@ -8,7 +8,7 @@ public class CakeBaker {
     private final Syrup s;
     private final Frosting f;
 
-    @Autowired
+//    Constructor DI Injection
     public CakeBaker(Syrup s, Frosting f) {
         this.s = s;
         this.f = f;
