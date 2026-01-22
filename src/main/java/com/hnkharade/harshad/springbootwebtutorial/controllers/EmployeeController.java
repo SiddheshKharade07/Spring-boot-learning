@@ -2,35 +2,37 @@ package com.hnkharade.harshad.springbootwebtutorial.controllers;
 
 import com.hnkharade.harshad.springbootwebtutorial.dto.EmployeeDTO;
 import com.hnkharade.harshad.springbootwebtutorial.entities.EmployeeEntity;
-import com.hnkharade.harshad.springbootwebtutorial.repositories.EmployeeRepository;
+import com.hnkharade.harshad.springbootwebtutorial.services.EmployeeService;
+import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @RequestMapping(path = "employees")
 public class EmployeeController {
 
-    private final EmployeeRepository employeeRepository;
+    private final EmployeeService employeeService;
+    private final ModelMapper modelMapper;
 
-    public EmployeeController(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+    public EmployeeController(EmployeeService employeeService, ModelMapper modelMapper) {
+        this.employeeService = employeeService;
+        this.modelMapper = modelMapper;
     }
 
     @GetMapping(path = "/{employeeId}")
-    public EmployeeEntity getEmployee(@PathVariable Long employeeId) {
-        return employeeRepository.findById(employeeId).orElse(null);
+    public EmployeeDTO getEmployee(@PathVariable Long employeeId) {
+        return employeeService.getEmployeeById(employeeId);
     }
 
     @GetMapping
-    public List<EmployeeEntity> getAllEmployees() {
-        return employeeRepository.findAll();
+    public List<EmployeeDTO> getAllEmployees() {
+        return employeeService.findAll();
     }
 
     @PostMapping
-    public EmployeeEntity createNewEmployee(@RequestBody EmployeeEntity inputEmployee) {
-        return employeeRepository.save(inputEmployee);
+    public EmployeeDTO createNewEmployee(@RequestBody EmployeeDTO inputEmployee) {
+        return employeeService.save(inputEmployee);
     }
 
     @PutMapping
