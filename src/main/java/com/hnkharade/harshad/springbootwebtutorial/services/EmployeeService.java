@@ -2,6 +2,7 @@ package com.hnkharade.harshad.springbootwebtutorial.services;
 
 import com.hnkharade.harshad.springbootwebtutorial.dto.EmployeeDTO;
 import com.hnkharade.harshad.springbootwebtutorial.entities.EmployeeEntity;
+import com.hnkharade.harshad.springbootwebtutorial.exceptions.ResourceNotFoundException;
 import com.hnkharade.harshad.springbootwebtutorial.repositories.EmployeeRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
@@ -18,18 +19,18 @@ public class EmployeeService {
     private EmployeeRepository employeeRepository;
     private ModelMapper modelMapper;
 
+//    Constructor Dependency Injection
     public EmployeeService(EmployeeRepository employeeRepository, ModelMapper modelMapper) {
         this.employeeRepository = employeeRepository;
         this.modelMapper = modelMapper;
     }
 
+//    Get employee by an ID
     public Optional<EmployeeDTO> getEmployeeById(long employeeId) {
-//        Optional<EmployeeEntity> employeeEntity = employeeRepository.findById(employeeId);
-//        return employeeEntity.map(employeeEntity1 -> modelMapper.map(employeeEntity1, EmployeeDTO.class));
-
         return employeeRepository.findById(employeeId).map(employeeEntity -> modelMapper.map(employeeEntity, EmployeeDTO.class));
     }
 
+//    Get all employees
     public List<EmployeeDTO> findAll() {
         List<EmployeeEntity> employeeEntities = employeeRepository.findAll();
         return employeeEntities
@@ -38,37 +39,39 @@ public class EmployeeService {
                 .collect(Collectors.toList());
     }
 
+//    Create new employee
     public EmployeeDTO save(EmployeeDTO inputEmployee) {
         EmployeeEntity toSaveEntity = modelMapper.map(inputEmployee, EmployeeEntity.class);
         EmployeeEntity employeeEntity = employeeRepository.save(toSaveEntity);
         return modelMapper.map(employeeEntity, EmployeeDTO.class);
     }
 
+//    Update employee by an ID
     public EmployeeDTO updateEmployeeById(long employeeId, EmployeeDTO employeeDTO) {
+        isExistsByEmployeeId(employeeId);
         EmployeeEntity employeeEntity = modelMapper.map(employeeDTO, EmployeeEntity.class);
         employeeEntity.setId(employeeId);
-        EmployeeEntity savedEmployeeEntitiy = employeeRepository.save(employeeEntity);
-        return modelMapper.map(savedEmployeeEntitiy, EmployeeDTO.class);
+        EmployeeEntity savedEmployeeEntity = employeeRepository.save(employeeEntity);
+        return modelMapper.map(savedEmployeeEntity, EmployeeDTO.class);
     }
 
-    public boolean isExistsByEmployeeId(long employeeId) {
-        return employeeRepository.existsById(employeeId);
+//    Checks employee exist in database or not
+    public void isExistsByEmployeeId(long employeeId) {
+        boolean exists = employeeRepository.existsById(employeeId);
+        if(!exists) throw new ResourceNotFoundException("Employee not found with ID" + employeeId);
     }
 
     public boolean deleteEmployeeById(long employeeId) {
 
-        if(!isExistsByEmployeeId(employeeId)) {
-            return false;
-        }
+        isExistsByEmployeeId(employeeId);
         employeeRepository.deleteById(employeeId);
         return true;
     }
 
+//    Updated specific fields of employee by an ID
     public EmployeeDTO updatePartialEmployeeById(long employeeId, Map<String, Object> updates) {
 
-        if(!isExistsByEmployeeId(employeeId)) {
-            return null;
-        }
+        isExistsByEmployeeId(employeeId);
 
         EmployeeEntity employeeEntity = employeeRepository.findById(employeeId).get();
         updates.forEach((field, value) -> {

@@ -40,11 +40,8 @@ public class EmployeeDTO {
     @PastOrPresent(message = "Date should be valid")
     private LocalDate dateOfJoining;
 
-    public Boolean getActive() {
-        return isActive;
-    }
-
     @AssertTrue(message = "Employee should be active")
     @JsonProperty("isActive")
+    @NotNull
     private Boolean isActive;
 }

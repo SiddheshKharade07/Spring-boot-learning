@@ -1,6 +1,7 @@
 package com.hnkharade.harshad.springbootwebtutorial.controllers;
 
 import com.hnkharade.harshad.springbootwebtutorial.dto.EmployeeDTO;
+import com.hnkharade.harshad.springbootwebtutorial.exceptions.ResourceNotFoundException;
 import com.hnkharade.harshad.springbootwebtutorial.services.EmployeeService;
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
@@ -27,7 +28,7 @@ public class EmployeeController {
     @GetMapping(path = "/{employeeId}")
     public ResponseEntity<EmployeeDTO> getEmployee(@PathVariable Long employeeId) {
         Optional<EmployeeDTO> employeeDTO = employeeService.getEmployeeById(employeeId);
-        return employeeDTO.map(employeeDTO1 -> ResponseEntity.ok(employeeDTO1)).orElse(ResponseEntity.notFound().build());
+        return employeeDTO.map(employeeDTO1 -> ResponseEntity.ok(employeeDTO1)).orElseThrow(() -> new ResourceNotFoundException("Employee not found with employee ID: " + employeeId));
     }
 
     @GetMapping
