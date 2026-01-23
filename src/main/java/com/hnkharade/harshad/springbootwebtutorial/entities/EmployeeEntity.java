@@ -23,6 +23,8 @@ public class EmployeeEntity {
     private String name;
     private String email;
     private Integer age;
+    private Double salary;
+    private String role;
     private LocalDate dateOfJoining;
 
     @JsonProperty("isActive")
