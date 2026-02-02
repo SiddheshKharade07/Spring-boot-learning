@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 @SpringBootTest
-class JpaTutorialApplicationTests {
+class HospitalManagementSystemApplicationTests {
 
 	@Autowired
 	ProductRepository productRepository;
