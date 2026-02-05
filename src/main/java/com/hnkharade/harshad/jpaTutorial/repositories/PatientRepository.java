@@ -11,6 +11,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.service.annotation.PatchExchange;
 
 import java.util.List;
 
@@ -30,4 +31,8 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     @Modifying
     @Query("UPDATE Patient p set p.name = :name where p.id = :id")
     int updatePatientNameWithId(@Param("name") String name, @Param("id") Long id);
+
+    @Transactional
+    @Query("SELECT p from Patient p LEFT JOIN FETCH p.appointment")
+    List<Patient> getAllPatientWithAppointments();
 }
