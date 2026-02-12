@@ -1,4 +1,4 @@
-package com.hnkharade.harshad.jpaTutorial;
+package com.hnkharade.harshad.prod_ready_features;
 
 
 import org.springframework.boot.test.context.SpringBootTest;
