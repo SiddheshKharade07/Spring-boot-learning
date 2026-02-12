@@ -2,7 +2,7 @@ package com.hnkharade.harshad.prod_ready_features.services;
 
 import com.hnkharade.harshad.prod_ready_features.dto.PostDTO;
 import com.hnkharade.harshad.prod_ready_features.entities.PostEntity;
-import com.hnkharade.harshad.prod_ready_features.entities.PostRepository;
+import com.hnkharade.harshad.prod_ready_features.repositories.PostRepository;
 import com.hnkharade.harshad.prod_ready_features.exceptions.ResourceNotFound;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
