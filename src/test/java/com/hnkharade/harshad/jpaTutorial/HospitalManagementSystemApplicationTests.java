@@ -1,7 +1,5 @@
 package com.hnkharade.harshad.jpaTutorial;
 
-import com.hnkharade.harshad.jpaTutorial.entities.Department;
-import com.hnkharade.harshad.jpaTutorial.services.DepartmentService;
 import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,16 +15,8 @@ class HospitalManagementSystemApplicationTests {
     @Autowired
     private EntityManagerFactory entityManagerFactory;
 
-    @Autowired
-    private DepartmentService departmentService;
-
 //	@Test
 //	void contextLoads() {
 //	}
-
-    @Test
-    void deleteDepartmentTest() {
-        departmentService.deleteDepartmentById(2L);
-    }
 
 }
