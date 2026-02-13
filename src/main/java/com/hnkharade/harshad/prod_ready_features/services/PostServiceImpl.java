@@ -38,4 +38,13 @@ public class PostServiceImpl implements PostService{
         PostEntity savedPost = postRepository.save(modelMapper.map(inputPost, PostEntity.class));
         return modelMapper.map(savedPost, PostDTO.class);
     }
+
+    @Override
+    public PostDTO updatePost(PostDTO inputPost, Long postId) {
+        PostEntity olderPost = postRepository.findById(postId).orElseThrow(() -> new  ResourceNotFound("Post not found with id: " + postId));
+        inputPost.setId(postId);
+        modelMapper.map(inputPost, olderPost);
+        PostEntity savedPost = postRepository.save(olderPost);
+        return modelMapper.map(savedPost, PostDTO.class);
+    }
 }
