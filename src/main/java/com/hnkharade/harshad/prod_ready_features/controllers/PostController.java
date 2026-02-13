@@ -31,4 +31,10 @@ public class PostController {
         System.out.println("New Post created");
         return savedPost;
     }
+
+    @PutMapping(path = "/{postId}")
+    public PostDTO updatePost(@RequestBody PostDTO inputPost, @PathVariable Long postId) {
+        PostDTO savedPost = postService.updatePost(inputPost, postId);
+        return savedPost;
+    }
 }
