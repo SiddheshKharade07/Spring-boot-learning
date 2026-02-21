@@ -1,7 +1,9 @@
 package com.hnkharade.harshad.prod_ready_features;
 
 
+import com.hnkharade.harshad.prod_ready_features.clients.CurrencyClient;
 import com.hnkharade.harshad.prod_ready_features.clients.EmployeeClient;
+import com.hnkharade.harshad.prod_ready_features.dto.CurrencyDTO;
 import com.hnkharade.harshad.prod_ready_features.dto.EmployeeDTO;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +17,9 @@ class ProdReadyFeaturesApplicationTests {
 
     @Autowired
     private EmployeeClient employeeClient;
+
+    @Autowired
+    private CurrencyClient currencyClient;
 
 //	@Test
 //	void contextLoads() {
@@ -66,5 +71,21 @@ class ProdReadyFeaturesApplicationTests {
         EmployeeDTO updatedEmployee = employeeClient.updateEmployee(inputEmployee, 5452L);
 
         System.out.println(updatedEmployee);
+    }
+
+    @Test
+    void getExchangeRates() {
+        String base = "USD";
+        List<String> currencies = List.of("INR", "BRL");
+        CurrencyDTO currencyDTO = currencyClient.getExchangeRate(base, currencies);
+        System.out.println(currencyDTO);
+    }
+
+    @Test
+    void gerRawData() {
+        String base = "USD";
+        List<String> currencies = List.of("INR", "BRL");
+        CurrencyDTO currencyDTO = currencyClient.rawCall(base, currencies);
+        System.out.println(currencyDTO);
     }
 }
