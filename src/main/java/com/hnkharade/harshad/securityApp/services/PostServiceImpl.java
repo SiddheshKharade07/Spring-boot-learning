@@ -1,9 +1,9 @@
-package com.hnkharade.harshad.prod_ready_features.services;
+package com.hnkharade.harshad.securityApp.services;
 
-import com.hnkharade.harshad.prod_ready_features.dto.PostDTO;
-import com.hnkharade.harshad.prod_ready_features.entities.PostEntity;
-import com.hnkharade.harshad.prod_ready_features.repositories.PostRepository;
-import com.hnkharade.harshad.prod_ready_features.exceptions.ResourceNotFound;
+import com.hnkharade.harshad.securityApp.dto.PostDTO;
+import com.hnkharade.harshad.securityApp.entities.PostEntity;
+import com.hnkharade.harshad.securityApp.repositories.PostRepository;
+import com.hnkharade.harshad.securityApp.exceptions.ResourceNotFound;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;

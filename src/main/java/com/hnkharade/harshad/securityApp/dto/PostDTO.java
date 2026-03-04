@@ -1,4 +1,4 @@
-package com.hnkharade.harshad.prod_ready_features.dto;
+package com.hnkharade.harshad.securityApp.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

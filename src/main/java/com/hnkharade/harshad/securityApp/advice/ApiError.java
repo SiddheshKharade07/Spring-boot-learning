@@ -1,4 +1,4 @@
-package com.hnkharade.harshad.prod_ready_features.advice;
+package com.hnkharade.harshad.securityApp.advice;
 
 import lombok.Data;
 import lombok.Getter;

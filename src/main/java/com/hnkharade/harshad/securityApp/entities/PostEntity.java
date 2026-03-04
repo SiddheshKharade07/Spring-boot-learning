@@ -1,4 +1,4 @@
-package com.hnkharade.harshad.prod_ready_features.entities;
+package com.hnkharade.harshad.securityApp.entities;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

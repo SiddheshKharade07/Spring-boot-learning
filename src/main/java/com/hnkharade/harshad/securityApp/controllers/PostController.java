@@ -1,9 +1,8 @@
-package com.hnkharade.harshad.prod_ready_features.controllers;
+package com.hnkharade.harshad.securityApp.controllers;
 
-import com.hnkharade.harshad.prod_ready_features.dto.PostDTO;
-import com.hnkharade.harshad.prod_ready_features.services.PostServiceImpl;
+import com.hnkharade.harshad.securityApp.dto.PostDTO;
+import com.hnkharade.harshad.securityApp.services.PostServiceImpl;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.repository.query.Param;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

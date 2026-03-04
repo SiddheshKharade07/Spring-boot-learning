@@ -1,6 +1,6 @@
-    package com.hnkharade.harshad.prod_ready_features.controllers;
+    package com.hnkharade.harshad.securityApp.controllers;
 
-    import com.hnkharade.harshad.prod_ready_features.entities.PostEntity;
+    import com.hnkharade.harshad.securityApp.entities.PostEntity;
     import jakarta.persistence.EntityManagerFactory;
     import org.hibernate.envers.AuditReader;
     import org.hibernate.envers.AuditReaderFactory;

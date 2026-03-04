@@ -1,6 +1,6 @@
-package com.hnkharade.harshad.prod_ready_features.repositories;
+package com.hnkharade.harshad.securityApp.repositories;
 
-import com.hnkharade.harshad.prod_ready_features.entities.PostEntity;
+import com.hnkharade.harshad.securityApp.entities.PostEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PostRepository extends JpaRepository<PostEntity, Long> {

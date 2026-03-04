@@ -1,7 +1,6 @@
-package com.hnkharade.harshad.prod_ready_features.services;
+package com.hnkharade.harshad.securityApp.services;
 
-import com.hnkharade.harshad.prod_ready_features.dto.PostDTO;
-import com.hnkharade.harshad.prod_ready_features.entities.PostEntity;
+import com.hnkharade.harshad.securityApp.dto.PostDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

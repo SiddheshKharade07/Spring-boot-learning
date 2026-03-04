@@ -1,6 +1,6 @@
-package com.hnkharade.harshad.prod_ready_features.advice;
+package com.hnkharade.harshad.securityApp.advice;
 
-import com.hnkharade.harshad.prod_ready_features.exceptions.ResourceNotFound;
+import com.hnkharade.harshad.securityApp.exceptions.ResourceNotFound;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

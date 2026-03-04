@@ -1,4 +1,4 @@
-package com.hnkharade.harshad.prod_ready_features.auth;
+package com.hnkharade.harshad.securityApp.auth;
 
 import org.springframework.data.domain.AuditorAware;
 
