@@ -2,10 +2,13 @@ package com.hnkharade.harshad.securityApp.services;
 
 import com.hnkharade.harshad.securityApp.dto.PostDTO;
 import com.hnkharade.harshad.securityApp.entities.PostEntity;
+import com.hnkharade.harshad.securityApp.entities.User;
 import com.hnkharade.harshad.securityApp.repositories.PostRepository;
 import com.hnkharade.harshad.securityApp.exceptions.ResourceNotFound;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,6 +16,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class PostServiceImpl implements PostService{
 
     private final PostRepository postRepository;
@@ -29,6 +33,8 @@ public class PostServiceImpl implements PostService{
 
 
     public PostDTO getPostById(Long id) {
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        log.info("User {}", user);
         PostEntity postEntity = postRepository.findById(id).orElseThrow(() -> new ResourceNotFound("Post not found with ID: " + id));
         return modelMapper.map(postEntity, PostDTO.class);
     }
