@@ -20,9 +20,11 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String name;
+
     @Column(unique = true)
-   private String email;
-   private String password;
+    private String email;
+    private String password;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
