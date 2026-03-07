@@ -34,7 +34,7 @@ public class PostServiceImpl implements PostService{
 
     public PostDTO getPostById(Long id) {
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        log.info("User {}", user);
+        log.info("User {}", user.getName());
         PostEntity postEntity = postRepository.findById(id).orElseThrow(() -> new ResourceNotFound("Post not found with ID: " + id));
         return modelMapper.map(postEntity, PostDTO.class);
     }
