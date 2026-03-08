@@ -8,11 +8,14 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 @RequiredArgsConstructor
 public class AuthService {
 
     private final AuthenticationManager authenticationManager;
+    private final SessionService sessionService;
     private final JwtService jwtService;
 
     public String login(LoginDto loginDto) {
@@ -21,6 +24,11 @@ public class AuthService {
         );
 
         User user = (User)authentication.getPrincipal();
+        String token = jwtService.generateToken(user);
+        LocalDateTime expiresAt = jwtService.getExpirationTime(token);
+
+        sessionService.deleteSessionByUserId(user.getId());
+        sessionService.createSession(user, token, expiresAt);
         return jwtService.generateToken(user);
     }
 }
