@@ -16,7 +16,7 @@ class SecurityApplicationTests {
 	@Test
 	void testJwt() {
         User user = new User(4L, "jhon doe", "johondoe@gmail.com", "133");
-        String token = jwtService.generateToken(user);
+        String token = jwtService.generateAccessToken(user);
 
         System.out.println(token);
 
