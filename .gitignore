@@ -75,6 +75,8 @@ application-prod.properties
 application-local.yml
 application-dev.yml
 application-prod.yml
+application.properties
+application.yml
 
 # ========================
 # Temp / Output folders
