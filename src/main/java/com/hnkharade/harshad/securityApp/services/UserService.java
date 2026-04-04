@@ -38,6 +38,10 @@ public class UserService implements UserDetailsService {
         return userRepository.findById(userId).orElseThrow(() -> new ResourceNotFound("User with id " + userId + " not found"));
     }
 
+    public User getUserByEmail(String email){
+        return userRepository.findByEmail(email).orElse(null);
+    }
+
     public UserDto signUp(SignUpDto signUpDto) {
         Optional<User> user = userRepository.findByEmail(signUpDto.getEmail());
         if(user.isPresent()) {
@@ -48,5 +52,9 @@ public class UserService implements UserDetailsService {
         toBeCreatedUser.setPassword(passwordEncoder.encode(toBeCreatedUser.getPassword()));
         User savedUser = userRepository.save(toBeCreatedUser);
         return modelMapper.map(savedUser, UserDto.class);
+    }
+
+    public User save(User newUser) {
+        return userRepository.save(newUser);
     }
 }
