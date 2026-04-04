@@ -1,7 +1,6 @@
 package com.hnkharade.harshad.securityApp.filters;
 
 import com.hnkharade.harshad.securityApp.dto.SessionDto;
-import com.hnkharade.harshad.securityApp.entities.SessionEntity;
 import com.hnkharade.harshad.securityApp.entities.User;
 import com.hnkharade.harshad.securityApp.services.JwtService;
 import com.hnkharade.harshad.securityApp.services.SessionService;
@@ -50,10 +49,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
             if (userId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                SessionDto session = sessionService.getSessionById(userId);
-                if(!session.getToken().equals(token)) {
-                    throw new BadCredentialsException("Invalid session token");
-                }
+//                SessionDto session = sessionService.getSessionById(userId);
+//                if(!session.getToken().equals(token)) {
+//                    throw new BadCredentialsException("Invalid session token");
+//                }
 
                 User user = userService.getUserById(userId);
 
