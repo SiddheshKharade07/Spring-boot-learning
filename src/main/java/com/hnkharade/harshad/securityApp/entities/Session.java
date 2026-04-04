@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class SessionEntity {
+public class Session {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -22,12 +22,8 @@ public class SessionEntity {
     private User user;
 
     @Column(nullable = false, unique = true)
-    private String token;
+    private String refreshToken;
 
     @CreationTimestamp
-    @Column(nullable = false)
-    private LocalDateTime createdAt;
-
-    @Column(nullable = false)
-    private LocalDateTime expiredAt;
+    private LocalDateTime lastUsedAt;
 }
