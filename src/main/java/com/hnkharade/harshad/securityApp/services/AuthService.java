@@ -2,6 +2,7 @@ package com.hnkharade.harshad.securityApp.services;
 
 import com.hnkharade.harshad.securityApp.dto.LoginDto;
 import com.hnkharade.harshad.securityApp.dto.LoginResponseDto;
+import com.hnkharade.harshad.securityApp.entities.Session;
 import com.hnkharade.harshad.securityApp.entities.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -41,5 +42,9 @@ public class AuthService {
         String accessToken = jwtService.generateAccessToken(user);
 
         return new LoginResponseDto(user.getId(), accessToken, refreshToken);
+    }
+
+    public void logout(String refreshToken) {
+        sessionService.deleteSessionByRefreshToken(refreshToken);
     }
 }
