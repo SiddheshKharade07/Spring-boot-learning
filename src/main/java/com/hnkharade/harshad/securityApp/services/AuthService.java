@@ -26,25 +26,19 @@ public class AuthService {
         );
 
         User user = (User)authentication.getPrincipal();
-        String token = jwtService.generateAccessToken(user);
-        LocalDateTime expiresAt = jwtService.getExpirationTime(token);
 
-        sessionService.deleteSessionByUserId(user.getId());
-        sessionService.createSession(user, token, expiresAt);
         String accessToken = jwtService.generateAccessToken(user);
         String refreshToken = jwtService.generateRefreshToken(user);
+        sessionService.generateNewSession(user, refreshToken);
 
         return new LoginResponseDto(user.getId(), accessToken, refreshToken);
     }
 
     public LoginResponseDto refreshToken(String refreshToken) {
+        sessionService.validateSession(refreshToken);
         Long userId = jwtService.getUserIdFromToken(refreshToken);
         User user = userService.getUserById(userId);
         String accessToken = jwtService.generateAccessToken(user);
-        LocalDateTime expiresAt = jwtService.getExpirationTime(accessToken);
-
-        sessionService.deleteSessionByUserId(user.getId());
-        sessionService.createSession(user, accessToken, expiresAt);
 
         return new LoginResponseDto(user.getId(), accessToken, refreshToken);
     }
