@@ -6,6 +6,7 @@ import com.hnkharade.harshad.securityApp.dto.SignUpDto;
 import com.hnkharade.harshad.securityApp.dto.UserDto;
 import com.hnkharade.harshad.securityApp.services.AuthService;
 import com.hnkharade.harshad.securityApp.services.UserService;
+import com.hnkharade.harshad.securityApp.utils.CookieUtils;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationServiceException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -47,6 +49,15 @@ public class AuthController {
         cookie.setSecure("production".equals(deployEnv));
         response.addCookie(cookie);
         return ResponseEntity.ok(loginResponseDto);
+    }
+
+    @PostMapping("/logout")
+    public void logout(HttpServletRequest request, HttpServletResponse response) {
+        String refreshToken = CookieUtils.extractRefreshToken(request);
+        if (refreshToken == null) {
+            throw new BadCredentialsException("Refresh token missing");
+        }
+        authService.logout(refreshToken);
     }
 
     @PostMapping("/refresh")
