@@ -42,4 +42,9 @@ public class SessionService {
         Session session = sessionRepository.findByRefreshToken(refreshToken).orElseThrow(() -> new SessionAuthenticationException("session not found"));
         session.setLastUsedAt(LocalDateTime.now());
     }
+
+    public void deleteSessionByRefreshToken(String refreshToken) {
+        Session session = sessionRepository.findByRefreshToken(refreshToken).orElseThrow(() -> new SessionAuthenticationException("session not found"));
+        sessionRepository.delete(session);
+    }
 }
