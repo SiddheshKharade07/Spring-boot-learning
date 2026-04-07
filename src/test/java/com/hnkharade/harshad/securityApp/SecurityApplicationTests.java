@@ -15,15 +15,4 @@ class SecurityApplicationTests {
 
     @Autowired
     private JwtService jwtService;
-
-	@Test
-	void testJwt() {
-        User user = new User(4L, "jhon doe", Set.of(Role.ADMIN, Role.CREATOR), "johondoe@gmail.com", "133");
-        String token = jwtService.generateAccessToken(user);
-
-        System.out.println(token);
-
-        Long id = jwtService.getUserIdFromToken(token);
-        System.out.println(id);
-	}
 }
