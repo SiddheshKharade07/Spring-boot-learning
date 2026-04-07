@@ -5,6 +5,7 @@ import com.hnkharade.harshad.securityApp.entities.PostEntity;
 import com.hnkharade.harshad.securityApp.entities.User;
 import com.hnkharade.harshad.securityApp.repositories.PostRepository;
 import com.hnkharade.harshad.securityApp.exceptions.ResourceNotFound;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
@@ -40,8 +41,11 @@ public class PostServiceImpl implements PostService{
     }
 
     @Override
+    @Transactional
     public PostDTO createNewPost(PostDTO inputPost) {
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         PostEntity savedPost = postRepository.save(modelMapper.map(inputPost, PostEntity.class));
+        savedPost.setPostAuthor(user);
         return modelMapper.map(savedPost, PostDTO.class);
     }
 
