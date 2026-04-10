@@ -1,11 +1,11 @@
-package com.hnkharade.harshad.jpaTutorial;
+package com.hnkharade.harshad.TestingApp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class HospitalManagementSystemApplication {
+public class TestingAppApplication {
     public static void main(String[] args) {
-        SpringApplication.run(HospitalManagementSystemApplication.class, args);
+        SpringApplication.run(TestingAppApplication.class, args);
     }
 }
