@@ -1,6 +1,6 @@
 package com.hnkharade.harshad.securityApp.dto;
 
-import com.hnkharade.harshad.securityApp.entities.enums.Subscription;
+
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import lombok.AllArgsConstructor;
