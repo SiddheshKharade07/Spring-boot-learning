@@ -1,8 +1,11 @@
 package com.hnkharade.harshad.springAi.service;
 
+import com.hnkharade.harshad.springAi.advisor.TokenUsageAdvisor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.vectorstore.VectorStoreChatMemoryAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
@@ -23,9 +26,43 @@ public class RAGService {
 
     private final ChatClient chatClient;
     private final VectorStore vectorStore;
+    private final ChatMemory chatMemory;
 
     @Value("classpath:faq.pdf")
     Resource pdfFile;
+
+    public String askAiWithAdvisors(String prompt, String userId) {
+        return chatClient.prompt()
+                .system("""
+                        You are an AI assistant called Cody.
+                        Greet users with your Name (Cody) and the user name if you know their name.
+                        Answer in a friendly, conversational tone.
+                        """)
+                .user(prompt)
+                .advisors(
+//                        new SafeGuardAdvisor(List.of("Politics", "Gaming", "sensitive information")),
+
+                        MessageChatMemoryAdvisor.builder(chatMemory)
+                                .conversationId(userId)
+                                .build(),
+
+                        VectorStoreChatMemoryAdvisor.builder(vectorStore)
+                                .conversationId(userId)
+                                .defaultTopK(4)
+                                .build(),
+
+                        new TokenUsageAdvisor()
+
+//                        QuestionAnswerAdvisor.builder(vectorStore)
+//                                .searchRequest(SearchRequest.builder()
+//                                        .filterExpression("file_name == 'faq.pdf'")
+//                                        .topK(4)
+//                                        .build())
+//                                .build()
+                )
+                .call()
+                .content();
+    }
 
     public String askAI(String prompt) {
 
@@ -66,14 +103,11 @@ public class RAGService {
         return chatClient.prompt()
                 .system(systemPrompt)
                 .user(prompt)
-                .advisors(
-                        new SimpleLoggerAdvisor()
-                )
                 .call()
                 .content();
     }
 
-//    Document Ingestion - ETL (Offline flow)
+    //    Document Ingestion - ETL (Offline flow)
     public void ingestPdfVectorStore() {
         PagePdfDocumentReader reader = new PagePdfDocumentReader(pdfFile);
         List<Document> pages = reader.get();  // List of pages (this needs to be converted into small chunks)

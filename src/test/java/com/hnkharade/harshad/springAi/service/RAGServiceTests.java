@@ -20,4 +20,10 @@ public class RAGServiceTests {
     public void testIngest() {
         ragService.ingestPdfVectorStore();
     }
+
+    @Test
+    public void testAskAI() {
+        String res = ragService.askAiWithAdvisors("Tell me something about MS Dhoni.", "siddhesh6378");
+        System.out.println(res);
+    }
 }

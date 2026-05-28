@@ -3,7 +3,6 @@ package com.hnkharade.harshad.springAi.service;
 import com.hnkharade.harshad.springAi.dto.Joke;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingModel;
@@ -13,7 +12,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -55,7 +53,6 @@ public class AIService {
     public float[] getEmbeddings(String text) {
         return embeddingModel.embed(text);
     }
-
 
 
     public void ingestDataToVectorStore() {
@@ -101,9 +98,6 @@ public class AIService {
 
         var response = chatClient.prompt()
                 .user(renderText)
-                .advisors(
-                        new SimpleLoggerAdvisor()
-                )
                 .call()
                 .entity(Joke.class);
 
