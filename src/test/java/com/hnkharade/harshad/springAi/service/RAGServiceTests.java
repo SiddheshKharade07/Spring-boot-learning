@@ -12,7 +12,7 @@ public class RAGServiceTests {
 
     @Test
     public void testAskAi() {
-        var response = ragService.askAI("can't view the recording, video player is not working?");
+        var response = ragService.askAI("Can I work from home on Monday?");
         System.out.println(response);
     }
 
