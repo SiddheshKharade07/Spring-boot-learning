@@ -1,11 +1,11 @@
-package com.hnkharade.harshad.jpaTutorial;
+package com.hnkharade.harshad.aopApp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class HospitalManagementSystemApplication {
+public class AopApplication {
     public static void main(String[] args) {
-        SpringApplication.run(HospitalManagementSystemApplication.class, args);
+        SpringApplication.run(AopApplication.class, args);
     }
 }
