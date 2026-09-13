@@ -1,11 +1,11 @@
-package com.hnkharade.harshad.jpaTutorial;
+package com.hnkharade.harshad.cachingApp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class HospitalManagementSystemApplication {
+public class CachingApplication {
     public static void main(String[] args) {
-        SpringApplication.run(HospitalManagementSystemApplication.class, args);
+        SpringApplication.run(CachingApplication.class, args);
     }
 }
